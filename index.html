@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>만다린 농장 - 신선한 제주 한라봉 직거래</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🍊</span>
+                <span class="logo-text">만다린 농장</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#company">회사 소개</a></li>
+                <li><a href="#order-form">주문하기</a></li>
+                <li><a href="#delivery-info">배송안내</a></li>
+                <li><a href="order-check.html">주문조회</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>제주 직송 신선한 한라봉</h1>
+            <p>태양과 바람이 키운 달콤한 제주 한라봉을<br>농장에서 직접 배송해드립니다</p>
+            <a href="#order-form" class="btn btn-primary">지금 주문하기</a>
+        </div>
+    </section>
+
+    <!-- 회사 소개 섹션 -->
+    <section id="company" class="section company-section">
+        <div class="container">
+            <h2 class="section-title">회사 소개</h2>
+            <div class="company-content">
+                <div class="company-image">
+                    <div class="placeholder-image">🍊</div>
+                </div>
+                <div class="company-text">
+                    <h3>30년 전통의 만다린 농장</h3>
+                    <p>
+                        만다린 농장은 제주도 서귀포시에서 30년 넘게 한라봉을 재배해온
+                        전문 농장입니다. 청정 제주의 맑은 공기와 따뜻한 햇살 아래에서
+                        정성껏 키운 한라봉을 여러분께 직접 전해드립니다.
+                    </p>
+                    <ul class="company-features">
+                        <li>✓ GAP 인증 농장</li>
+                        <li>✓ 무농약 친환경 재배</li>
+                        <li>✓ 산지 직송으로 신선함 보장</li>
+                        <li>✓ 철저한 선별 과정</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 주문 폼 섹션 -->
+    <section id="order-form" class="section order-section">
+        <div class="container">
+            <h2 class="section-title">주문하기</h2>
+
+            <!-- 상품 선택 -->
+            <div class="order-step">
+                <h3 class="step-title"><span class="step-number">1</span> 상품 선택</h3>
+                <div class="products-grid" id="productsGrid">
+                    <!-- 상품들이 JavaScript로 추가됨 -->
+                </div>
+            </div>
+
+            <!-- 주문 정보 입력 -->
+            <form id="orderForm">
+                <div class="order-step">
+                    <h3 class="step-title"><span class="step-number">2</span> 보내는 분 정보</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="senderName">이름 *</label>
+                            <input type="text" id="senderName" class="form-control" placeholder="보내시는 분 성함" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderPhone">연락처 *</label>
+                            <input type="tel" id="senderPhone" class="form-control" placeholder="010-0000-0000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-step">
+                    <h3 class="step-title"><span class="step-number">3</span> 받는 분 정보</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="recipientName">이름 *</label>
+                            <input type="text" id="recipientName" class="form-control" placeholder="받으시는 분 성함" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipientPhone">연락처 *</label>
+                            <input type="tel" id="recipientPhone" class="form-control" placeholder="010-0000-0000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>배송 주소 *</label>
+                        <div class="address-input">
+                            <div class="postal-row">
+                                <input type="text" id="postalCode" class="form-control" placeholder="우편번호" required>
+                                <button type="button" class="btn btn-secondary" onclick="searchAddress()">주소 검색</button>
+                            </div>
+                            <input type="text" id="address" class="form-control" placeholder="주소" required>
+                            <input type="text" id="addressDetail" class="form-control" placeholder="상세주소를 입력하세요">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="memo">배송 메모</label>
+                        <textarea id="memo" class="form-control" rows="3" placeholder="배송 시 요청사항을 입력하세요"></textarea>
+                    </div>
+                </div>
+
+                <!-- 주문 요약 -->
+                <div class="order-step">
+                    <h3 class="step-title"><span class="step-number">4</span> 주문 확인</h3>
+                    <div class="order-summary">
+                        <div class="summary-items" id="summaryItems">
+                            <p class="empty-cart">선택된 상품이 없습니다.</p>
+                        </div>
+                        <div class="summary-total">
+                            <span>총 결제금액</span>
+                            <span class="total-price" id="totalPrice">0원</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large btn-submit">주문하기</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 배송/교환/환불 안내 섹션 -->
+    <section id="delivery-info" class="section delivery-section">
+        <div class="container">
+            <h2 class="section-title">배송/교환/환불 안내</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon">🚚</div>
+                    <h3>배송 안내</h3>
+                    <ul>
+                        <li>배송비: 무료 (제주도 및 도서산간 포함)</li>
+                        <li>배송 기간: 입금 확인 후 2~3일 이내</li>
+                        <li>배송 업체: CJ대한통운</li>
+                        <li>신선도를 위해 출고 당일 수확합니다</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🔄</div>
+                    <h3>교환 안내</h3>
+                    <ul>
+                        <li>상품 수령 후 24시간 이내 연락</li>
+                        <li>신선식품 특성상 단순 변심 교환 불가</li>
+                        <li>상품 하자 시 무료 교환</li>
+                        <li>교환 시 사진 첨부 필수</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">💰</div>
+                    <h3>환불 안내</h3>
+                    <ul>
+                        <li>상품 문제 시 100% 환불</li>
+                        <li>수령 후 24시간 이내 접수</li>
+                        <li>환불 처리: 접수 후 3~5일 이내</li>
+                        <li>단순 변심 환불 불가</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>🍊 만다린 농장</h3>
+                <p>제주도 서귀포시 남원읍</p>
+                <p>전화: 010-1234-5678</p>
+                <p>이메일: mandarine@example.com</p>
+            </div>
+            <div class="footer-links">
+                <h4>바로가기</h4>
+                <ul>
+                    <li><a href="#company">회사 소개</a></li>
+                    <li><a href="#order-form">주문하기</a></li>
+                    <li><a href="#delivery-info">배송안내</a></li>
+                    <li><a href="order-check.html">주문조회</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 만다린 농장. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- QR코드 모달 -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2>주문이 완료되었습니다!</h2>
+            <div class="order-result">
+                <p class="order-number">주문번호: <strong id="modalOrderNumber"></strong></p>
+                <p class="order-total">결제금액: <strong id="modalTotalPrice"></strong></p>
+            </div>
+            <div class="payment-info">
+                <h3>입금 안내</h3>
+                <div class="qr-code">
+                    <img src="qr-code.png" alt="계좌 QR코드" class="qr-image">
+                </div>
+                <div class="bank-info">
+                    <p class="bank-name" id="bankName">농협은행</p>
+                    <p class="account-number" id="bankAccount">284-12-124131</p>
+                    <p class="bank-holder">예금주: <span id="bankHolder">홍길동</span></p>
+                </div>
+                <button class="btn btn-copy" onclick="copyAccount()">계좌번호 복사</button>
+            </div>
+            <div class="modal-actions">
+                <a href="order-check.html" class="btn btn-secondary">주문 조회하기</a>
+                <button class="btn btn-primary" onclick="closeModal()">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 주소 검색 모달 -->
+    <div id="addressModal" class="modal">
+        <div class="modal-content address-modal-content">
+            <button class="modal-close" onclick="closeAddressModal()">&times;</button>
+            <h2>주소 검색</h2>
+            <div id="addressSearchWrap"></div>
+        </div>
+    </div>
+
+    <!-- 다음 주소 API -->
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
